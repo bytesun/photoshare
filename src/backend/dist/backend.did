@@ -1,0 +1,105 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   displayName: text;
+   photoCount: nat;
+ };
+type Time = int;
+type PhotoResponse = 
+ record {
+   "blob": ExternalBlob;
+   comments: vec CommentResponse;
+   description: text;
+   id: PhotoId;
+   likeCount: nat;
+   owner: principal;
+   timestamp: Time;
+   title: text;
+ };
+type PhotoInfo = 
+ record {
+   "blob": ExternalBlob;
+   description: text;
+   id: PhotoId;
+   owner: principal;
+   timestamp: Time;
+   title: text;
+ };
+type PhotoId = text;
+type ExternalBlob = blob;
+type CommentResponse = 
+ record {
+   author: principal;
+   commentId: CommentId;
+   "text": text;
+   timestamp: Time;
+ };
+type CommentId = text;
+type AlbumResponse = 
+ record {
+   coverPhotoId: opt PhotoId;
+   createdAt: int;
+   description: opt text;
+   id: AlbumId;
+   isPublic: bool;
+   owner: principal;
+   photoCount: nat;
+   shareToken: text;
+   title: text;
+ };
+type AlbumId = text;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addComment: (photoId: PhotoId, "text": text) -> (CommentId);
+  addPhotoToAlbum: (albumId: AlbumId, photoId: PhotoId) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createAlbum: (title: text, description: opt text) -> (AlbumId);
+  deleteAlbum: (albumId: AlbumId) -> ();
+  deletePhoto: (photoId: PhotoId) -> ();
+  getAlbum: (albumId: AlbumId) -> (opt AlbumResponse) query;
+  getAlbumByShareToken: (token: text) -> (opt AlbumResponse) query;
+  getAlbumPhotos: (albumId: AlbumId) -> (vec PhotoInfo) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getPhoto: (photoId: PhotoId) -> (opt PhotoResponse) query;
+  getPhotoFeed: () -> (vec PhotoResponse) query;
+  getUserAlbums: (owner: principal) -> (vec AlbumResponse) query;
+  getUserPhotos: (user: principal) -> (vec PhotoResponse) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  likePhoto: (photoId: PhotoId) -> ();
+  removePhotoFromAlbum: (albumId: AlbumId, photoId: PhotoId) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  setAlbumVisibility: (albumId: AlbumId, isPublic: bool) -> ();
+  unlikePhoto: (photoId: PhotoId) -> ();
+  updateAlbum: (albumId: AlbumId, title: text, description: opt text) -> ();
+  uploadPhoto: (title: text, description: text, "blob": ExternalBlob) ->
+   (PhotoId);
+}

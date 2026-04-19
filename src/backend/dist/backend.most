@@ -1,0 +1,91 @@
+// Version: 1.0.0
+type AlbumId__22049222 = Text;
+type AlbumMetadata__412676923 =
+  {
+    createdAt : Int;
+    description : ?Text;
+    id : AlbumId__22049222;
+    isPublic : Bool;
+    owner : Principal;
+    photoIds : [PhotoId__510191349];
+    shareToken : Text;
+    title : Text
+  };
+type CommentId__265911312 = Text;
+type Comment__473346131 =
+  {author : Principal; text : Text; timestamp : Time__900049286};
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__246066408 = Blob;
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type PhotoId__499175837 = Text;
+type PhotoId__510191349 = Text;
+type PhotoMetadata__651974980 =
+  {
+    blob : ExternalBlob__246066408;
+    description : Text;
+    id : PhotoId__499175837;
+    owner : Principal;
+    timestamp : Time__900049286;
+    title : Text
+  };
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type UserProfile__491224006 = {displayName : Text; photoCount : Nat};
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable albums :
+    {
+      var root : Node__46230540<AlbumId__22049222, AlbumMetadata__412676923>;
+      var size : Nat__490723111
+    };
+  stable comments :
+    {
+      var root :
+        Node__46230540<PhotoId__499175837,
+                        Map__605269027<CommentId__265911312,
+                                        Comment__473346131>>;
+      var size : Nat__490723111
+    };
+  stable photoLikes :
+    {
+      var root : Node__46230540<PhotoId__499175837, Set__532252804<Principal>>;
+      var size : Nat__490723111
+    };
+  stable photos :
+    {
+      var root : Node__46230540<PhotoId__499175837, PhotoMetadata__651974980>;
+      var size : Nat__490723111
+    };
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__491224006>;
+      var size : Nat__490723111
+    }
+};

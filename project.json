@@ -1,0 +1,20 @@
+{
+  "overview": "PhotoShare is a photo sharing app with albums, feed, likes, comments, and user profiles. Users can organize photos into named albums, share albums publicly, and browse photos by album.",
+  "features": [
+    "Photo upload and feed",
+    "Albums — create, manage, and share photo collections",
+    "Like and comment on photos",
+    "User profiles",
+    "Album sharing via public link",
+    "Photo-to-album assignment"
+  ],
+  "category": "social",
+  "tags": [
+    "photo-sharing",
+    "albums",
+    "social",
+    "gallery",
+    "icp"
+  ],
+  "last_updated": "2026-04-19T01:39:09.135Z"
+}
